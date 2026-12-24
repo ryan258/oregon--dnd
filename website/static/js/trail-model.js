@@ -40,23 +40,68 @@
     date.setUTCDate(date.getUTCDate() + 1);
     return validDate(date.toISOString().slice(0, 10));
   }
+  // Reference miles via Bridger. Scene stops truncate a day, landmarks in prose do not.
+  const stops = [
+    [120, 'Mercy’s axle'], [320, 'Platte traders'], [460, 'South Platte crossing'],
+    [475, 'Far bank'], [620, 'Fort John'], [710, 'Slipping load'], [790, 'Independence Rock'],
+    [925, 'Parting of the Ways'], [1015, 'Bridger'], [1080, 'Bear River'],
+    [1140, 'Work at the spring'], [1215, 'Hall'], [1350, 'Roof contract'],
+    [1410, 'Narrow descent'], [1495, 'Boise'], [1645, 'Cache'], [1780, 'The Dalles'],
+    [1940, 'Oregon City']
+  ];
+  function forecast(s) {
+    const [end, place] = stops.find(([mile]) => mile > s.marker) || stops.at(-1);
+    const pace = s.marker < 620 ? 15 : s.marker < 1215 ? 13 : s.marker < 1495 ? 14 : 12;
+    const teams = ['A','B','C'].filter(k => s['ox'+k] && !s['ox'+k+'Lame']).length;
+    const speed = !teams || !s.wagon || s.ableCount < 2 ? 0 :
+      Math.ceil(pace * (teams === 1 ? .75 : 1) * (s.exhaustedCount >= 2 ? .5 : 1));
+    const food = 2 * s.peopleCount;
+    const miles = s.marker >= 1780 || s.marker === 460 ? 0 : Math.min(speed, end - s.marker);
+    const toMarket = [320,620,1015,1215,1495,1780].find(x => x > s.marker);
+    const reserve = Math.floor(s.cured / food);
+    const days = toMarket && speed ? stops.reduce((sum,[mile],i) => {
+      if (mile <= s.marker || mile > toMarket) return sum;
+      return sum + Math.ceil((mile - Math.max(s.marker, stops[i-1]?.[0] || 0)) / speed);
+    },0) : null;
+    return {end, place, speed, food, miles, reserve, days, toMarket};
+  }
+  function quietLeg(input) {
+    let s = validate(input);
+    if (!s.historical || s.weatherDays < 3 || s.fresh1 || s.fresh2 || s.waterTracked ||
+        s.costsDone || s.eventDone || s.recoveryDone || s.ableCount < 5 || s.exhaustedCount >= 2)
+      fail('Use single days for partial weather spans, fresh food, tracked water, marked work or impaired travel.');
+    const {speed, end, food} = forecast(s);
+    if (!speed || s.marker >= 1780 || s.marker === 460 || s.marker === 925 ||
+        s.marker + 3 * speed > end || s.cured - 3 * food < 50)
+      fail('Use single days at a decision, shortage, crossing or blocked road.');
+    for (let i = 0; i < 3; i++) {
+      s = recordDay(s, {action:'Standard travel', miles:speed, to:s.marker + speed,
+        food, water:0, note:'Quiet leg · day ' + (i + 1)}).state;
+    }
+    return s;
+  }
   function validate(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input) || input.version !== VERSION) fail('This is not a supported Trailmaster ledger (version 1).');
     const state = {version: VERSION};
-    for (const [key, range] of Object.entries(numbers)) state[key] = number(input[key], ...range, key);
+    if (input.historical !== undefined && input.historical !== true) fail('Unknown historical campaign setting.');
+    if (input.historical) state.historical = true;
+    const limit = state.historical ? 1600 : 800;
+    const finish = state.historical ? 1940 : 2000;
+    for (const [key, [min, max, step]] of Object.entries(numbers))
+      state[key] = number(input[key], min, key === 'cured' ? limit : key === 'marker' ? finish : max, step, key);
     for (const [key, limit] of Object.entries(texts)) state[key] = text(input[key], limit, key);
     for (const key of booleans) {
       if (typeof input[key] !== 'boolean') fail(`${key} must be checked or unchecked.`);
       state[key] = input[key];
     }
     for (const key of dates) state[key] = validDate(input[key], key !== 'date');
-    if (state.fresh1 + state.fresh2 > 100 || state.cured + state.fresh1 + state.fresh2 > 800) fail('Food capacity is 800 lbs total, including at most 100 lbs fresh.');
+    if (state.fresh1 + state.fresh2 > 100 || state.cured + state.fresh1 + state.fresh2 > limit) fail(`Food capacity is ${limit} lbs total, including at most 100 lbs fresh.`);
     if (state.water > state.capacity) fail('Water cannot exceed the current barrel capacity. Reduce water before lowering capacity.');
     for (const n of [1, 2]) if (state[`fresh${n}`] && !state[`fresh${n}Expiry`]) fail(`Set batch ${n}'s last edible date before adding fresh food.`);
     if (!Array.isArray(input.log) || input.log.length > 1000) fail('A ledger can hold up to 1,000 daily entries. Export before starting another ledger.');
     state.log = input.log.map(row => {
       if (!row || typeof row !== 'object') fail('Invalid journey entry.');
-      return {date: validDate(row.date), action: text(row.action, 100, 'Action'), from: number(row.from, 0, 2000, 1, 'Starting marker'), to: number(row.to, 0, 2000, 1, 'Ending marker'), miles: number(row.miles, 0, 500, 1, 'Actual miles'), food: number(row.food, 0, 800, .5, 'Food spent'), water: number(row.water, 0, 80, .5, 'Water spent'), spoiled: number(row.spoiled, 0, 100, .5, 'Spoiled food'), note: text(row.note, 3000, 'Daily note')};
+      return {date: validDate(row.date), action: text(row.action, 100, 'Action'), from: number(row.from, 0, finish, 1, 'Starting marker'), to: number(row.to, 0, finish, 1, 'Ending marker'), miles: number(row.miles, 0, 500, 1, 'Actual miles'), food: number(row.food, 0, limit, .5, 'Food spent'), water: number(row.water, 0, 80, .5, 'Water spent'), spoiled: number(row.spoiled, 0, 100, .5, 'Spoiled food'), note: text(row.note, 3000, 'Daily note')};
     });
     if (bytes(JSON.stringify({format: 'oregon-trail-trailmaster', version: VERSION, state})) > MAX_BYTES) fail('This ledger exceeds the 2 MiB backup limit.');
     return state;
@@ -69,6 +114,10 @@
     return state;
   }
   function create(preset) {
+    if (preset === 'historical') return validate({...create('campaign'), historical:true,
+      name:'The Names We Carry · 1848', cured:1500, money:100, water:20, capacity:20,
+      nextDecision:'Kit’s correction, Silas’s account or a private page? Choose the keeper.',
+      nextWater:'Use stream camps. Fill the reserve before the dry crossing.'});
     if (!['campaign', 'river'].includes(preset)) fail('Choose campaign or river.');
     const river = preset === 'river';
     const state = {version: VERSION};
@@ -98,10 +147,10 @@
     const state = validate(input);
     const action = text(draft.action, 100, 'Action').trim();
     if (!action) fail('Name the resolved action.');
-    const food = number(draft.food, 0, 800, .5, 'Actual food spent');
+    const food = number(draft.food, 0, state.historical ? 1600 : 800, .5, 'Actual food spent');
     const water = number(draft.water, 0, 80, .5, 'Actual water spent');
     const miles = number(draft.miles, 0, 500, 1, 'Actual miles traveled');
-    const to = number(draft.to, 0, 2000, 1, 'Ending route marker');
+    const to = number(draft.to, 0, state.historical ? 1940 : 2000, 1, 'Ending route marker');
     const note = text(draft.note, 3000, 'Daily note');
     if (food > state.cured + state.fresh1 + state.fresh2 || water > state.water) fail('Not enough supplies for those actual costs. Enter what was available and resolve short-ration or water consequences at the table.');
     if (!state.waterTracked && water > 0) fail('Enable water tracking for this stretch before spending water.');
@@ -137,5 +186,5 @@
     return restore(data.state);
   }
   function exportBackup(state) { return JSON.stringify({format: 'oregon-trail-trailmaster', version: VERSION, state: restore(state)}); }
-  return {VERSION, MAX_BYTES, numbers, texts, booleans, dates, clone, bytes, validate, restore, create, setField, recordDay, parseBackup, exportBackup, nextDate};
+  return {forecast, quietLeg, VERSION, MAX_BYTES, numbers, texts, booleans, dates, clone, bytes, validate, restore, create, setField, recordDay, parseBackup, exportBackup, nextDate};
 });
