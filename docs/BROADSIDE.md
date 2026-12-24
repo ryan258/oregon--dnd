@@ -28,7 +28,7 @@ They travel separately in other companies. Kit will take washing where she stops
 
 ## How to run the season
 
-Use [session zero](SESSION_ZERO.md), the [five travelers](PREGENS.md), [campaign supplies](QUICKSTART.md#campaign-starter-purchases) and the [map](TRAIL_MAP.md). Play each numbered scene **inside** the matching [chapter](CAMPAIGN.md). Resolve that chapter's normal costs and awards once. No additional event, Camp Action or elapsed day unless explicitly offered. Read only the quoted words aloud. Every speech, slip, sales pitch and proposed printing below is invented. [Historical notes](HISTORY.md) separate evidence from play.
+Use [session zero](SESSION_ZERO.md), the [five travelers](PREGENS.md), [1848 supplies and road book](SEASON.md) and the [table card](sheets/season_card.md). Scene numbers below refer to the classic route. Use the road book’s matching stops and costs for 1848, including the fork, pasture decision and final passage. For classic play use the [original map](TRAIL_MAP.md). Play each numbered scene **inside** the matching [chapter](CAMPAIGN.md). Resolve that chapter's normal costs and awards once. No additional event, Camp Action or elapsed day unless explicitly offered. Read only the quoted words aloud. Every speech, slip, sales pitch and proposed printing below is invented. [Historical notes](HISTORY.md) separate evidence from play.
 
 **Keep one line** in the [People Ledger](sheets/people_ledger.md). Say the letter, then one detail worth keeping. For example, “A · Kit · carried by Nessa to Owen · last seen April 20.” Replace or amend that line when it changes. A player may dictate, point or pass. Anyone can call for a pause or a quieter version. Substitute a mistaken debt list for the opening deaths and a disputed freight bill for wartime rumor if desired.
 
@@ -82,7 +82,7 @@ A team ahead is about to leave. Its driver will carry **one sentence** west for 
 
 Place two cups apart. One stands for Bridger, the other for the cutoff. Read the driver's sentence if sent. Someone asks whether the other road must therefore be empty. Let Clara call on the quietest traveler first.
 
-Give each traveler one reason to put a finger beside a cup. Speak for absent players' travelers only by agreement. Reveal the [game travel figures](../07_route_variants.md#sublette-decision-marker-790), water and outstanding promises before the final choice. The cups show preferences. Your single wagon still takes one road together.
+Give each traveler one reason to put a finger beside a cup. Speak for absent players' travelers only by agreement. Reveal the [1848 fork figures](SEASON.md#travel-and-the-two-forks) or [classic travel figures](../07_route_variants.md#sublette-decision-marker-790), water and outstanding promises before the final choice. The cups show preferences. Your single wagon still takes one road together.
 
 **The company divides.** The driver takes Bridger. A drover named Nell takes the cutoff. Both are self-supplied. The one on your road can witness your entry. The other offers to carry a question to Hall. Ask about Kit, the cost of the road you missed, or the fate of a wagon you named. Set a meeting at the trading post. If you send nothing, the next chapter opens with your own testimony alone.
 

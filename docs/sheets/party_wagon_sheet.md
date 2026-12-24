@@ -1,5 +1,7 @@
 # Party and wagon — v0.10
 
+**New 1848 campaign** · [Road book and rule changes](../SEASON.md) · [Table card](../sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *Everything the five of you own, and how much of it is left.*
 
 ## Next decision — keep this visible

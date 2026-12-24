@@ -1,5 +1,7 @@
 # Travel procedure — v0.10
 
+**New 1848 campaign** · [Road book and rule changes](../SEASON.md) · [Table card](../sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 Keep totals on the wagon sheet and decisions on the trail log. Use the [core rules](../../seed.md) and any printed scene exception.
 
 ## Before advancing time

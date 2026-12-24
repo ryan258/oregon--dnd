@@ -1,5 +1,7 @@
 # GM reference — v0.10
 
+**New 1848 campaign** · [Road book and rule changes](../SEASON.md) · [Table card](../sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *Warn them. Offer a choice. Name the price. Then carry it forward.*
 
 **Authority:** [core](../../seed.md). **Start:** [river chapter](../RIVER_CHAPTER.md). **Events:** [chapter d6](../../01_events_and_hazards.md). **Weather:** [seasonal d6](../../06_weather_and_environment.md).

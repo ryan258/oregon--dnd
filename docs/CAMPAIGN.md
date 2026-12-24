@@ -4,7 +4,7 @@
 
 Version 0.10. Seven chapter situations for five travelers. Keep the actual date, resources, and relationships. The [map](TRAIL_MAP.md) supplies progress, the [people](PEOPLE.md) supply independent plans, and the [events](../01_events_and_hazards.md) fill the road between scenes. The party may invent another viable approach; quote its costs before commitment.
 
-**1848 campaign · [The Names We Carry](BROADSIDE.md).** Start on the barrel at Independence. The linked scenes below carry one disputed account across the whole journey. Use these chapters for costs, rolls and personal stakes. Skip the linked scenes to continue an existing game unchanged.
+**1848 campaign · [The Names We Carry](BROADSIDE.md).** Start on the barrel at Independence. The linked scenes below carry one disputed account across the whole journey. For a new game apply the [1848 road book](SEASON.md) to all seven chapters. It replaces the classic markers, supply costs, market tables, medical options and travel figures below. Keep the scene choices and personal stakes. Skip the linked scenes to continue an existing game unchanged.
 
 ## Running a chapter
 

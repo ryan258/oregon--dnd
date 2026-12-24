@@ -1,5 +1,7 @@
 # The journey at a glance
 
+**New 1848 campaign** · [Road book and rule changes](SEASON.md) · [Table card](sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *April in Independence, and two thousand miles of decisions drawn as a single line.*
 
 Version 0.10. **Game progress map, not a geographically accurate route survey.** Distances are intentionally compressed/simplified for the campaign. Each chapter has its own decision rather than a requirement to narrate every day.

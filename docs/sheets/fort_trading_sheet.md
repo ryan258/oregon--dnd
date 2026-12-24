@@ -1,5 +1,7 @@
 # Fort visit — v0.10
 
+**New 1848 campaign** · [Road book and rule changes](../SEASON.md) · [Table card](../sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *A day behind walls: what it stocks, what it costs, and what the trader wants from you.*
 
 Fort: ____ Marker: ____ Date: ____ Multiplier: ____ Bargain DC: ____

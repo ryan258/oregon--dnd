@@ -1,5 +1,7 @@
 # Oregon Trail RPG — Start playing
 
+**New 1848 campaign** · [Road book and rule changes](SEASON.md) · [Table card](sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 **Version 0.10 playtest edition.** Five ordinary people, one wagon, and two thousand miles of decisions nobody gets to take back. Built for **one GM and up to five players** (6 people at the table). This page gets you playing in five minutes; [core rules](../seed.md) settle shared mechanics.
 
 > **What are we willing to spend, and what do we refuse to lose, to get these people to Oregon?**

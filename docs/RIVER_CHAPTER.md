@@ -1,5 +1,7 @@
 # The River Between
 
+**New 1848 campaign** · [Road book and rule changes](SEASON.md) · [Table card](sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *Ten dollars, chalked on a board. A ferryman who charges everyone the same. A schoolteacher counting coins on a crate of books, coming up short. And a ford upstream that will take you across today, for free, for a price.*
 
 Put the four crossing offers in front of the party in the first ten minutes. A part buys a safe ford, labor buys passage for Mercy too, and a day's delay may cost a meeting. Let the travelers decide what they are willing to spend before anyone touches a die.

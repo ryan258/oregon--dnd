@@ -1,5 +1,7 @@
 # Historical framing and sources
 
+**New 1848 campaign** · [Road book and rule changes](SEASON.md) · [Table card](sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 Version 0.10. Campaign research updated December 23, 2026. This is a fictional survival game situated in 1848. It is not a reenactment, curriculum, medical guide, or claim of Indigenous consultation.
 
 ## Running 1848 at the table

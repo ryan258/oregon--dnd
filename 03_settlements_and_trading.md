@@ -1,5 +1,7 @@
 # 3. Forts, bargaining, and work
 
+**New 1848 campaign** · [Road book and rule changes](docs/SEASON.md) · [Table card](docs/sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *A line of wagons, a posted price list, and someone who wants something from you. A fort is not safety — it is a day when your problems have prices.*
 
 News travels with people who agree to carry it. Ask who is headed your way. You can buy your way out of a problem, if you brought enough, and you can find out exactly how much of your margin is left. Everyone at a fort wants something; the useful question is whether what they want is something you were carrying anyway.

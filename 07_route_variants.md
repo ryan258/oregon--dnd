@@ -1,5 +1,7 @@
 # 7. Routes and the final choice
 
+**New 1848 campaign** · [Road book and rule changes](docs/SEASON.md) · [Table card](docs/sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 *Two ways down out of the mountains. One is fast and takes the wagon away from you. One keeps the wagon and takes the time. Neither is the safe one.*
 
 This is where the campaign collects its debts. Every promise still open, every favor earned and unspent, every bundle somebody insisted on keeping since Independence — it all comes to the same table at The Dalles, and the party divides what arrives from what does not. Show both routes in full before anyone pays for either. The last stretch of this journey should be decided by people who understood the offer, not by people who guessed.
