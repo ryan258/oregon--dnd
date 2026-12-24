@@ -14,6 +14,8 @@ This is a survival tabletop RPG about the 2,000 miles between wanting a life and
 
 A woman hears her own name read aloud on a list of the dead. She wants a correction sent home. A printer wants a story to sell. Two thousand miles later, your wagon has one chance to put its account into print.
 
+For a new game choose **Start 1848 campaign** in Trailmaster. Use the [1848 road book](docs/SEASON.md) and [table card](docs/sheets/season_card.md) for revised mileage, markets, meals, travel and care. Existing saves and the standalone Dashboard use classic rules.
+
 Start with [table boundaries](docs/SESSION_ZERO.md), then read the opening on the barrel. Follow the seven linked chapters and keep one spoken line on the people ledger. The [historical notes](docs/HISTORY.md) identify the evidence behind each stop and the liberties taken for play. The river one-shot remains available separately.
 
 ## What changed in v0.10

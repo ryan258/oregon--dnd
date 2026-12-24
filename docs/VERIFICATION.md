@@ -1,6 +1,10 @@
 # Local verification — v0.10
 
-Updated December 23, 2026. Human play, specialist review, campaign balance, and player rating remain unmeasured.
+Updated December 24, 2026. Human play, specialist review, campaign balance, and player rating remain unmeasured.
+
+## December 24, 2026 — Historical crossing follow-up
+
+The [1848 rule sheet](SEASON.md) and [table card](sheets/season_card.md) now accompany a selectable Trailmaster preset (`Start 1848 campaign`), cutoff toggle, and three-day quiet-leg close. The 24 focused ledger tests in `website/tests/trail-ledger.test.cjs` pass, including two worked route simulations, a three-day close, import, undo, cutoff, and classic limits. `hugo` and `python3 website/tests/check_site.py` verify the generated site; `docs/handbook.html` contains 40 articles including `docs-SEASON-md` and `docs-sheets-season_card-md`. These checks verify accounting and links under stated assumptions; they cannot certify table balance, historical accuracy, or browser behavior.
 
 ## December 23, 2026 — The Names We Carry 1848 campaign and historical framing
 

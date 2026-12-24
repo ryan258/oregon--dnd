@@ -1,5 +1,9 @@
 # Change record
 
+## Historical crossing rules for The Names We Carry
+
+Added a separate 1848 road book, short card and local Trailmaster start with matching distances, stores, travel estimates, saved cutoff choice and three-day preview. Restored the classic five-person food default after a daily close. Historical travel examples are deterministic scenarios. Table balance remains untested.
+
 ## The Names We Carry — December 23, 2026
 
 Seven linked scenes and a printing finale for the v0.10 campaign, with a dated source guide, 1848 post corrections and a spoken ledger checkpoint. Existing saves, game distances and the standalone river prices remain unchanged. No table playtest or specialist review of this material yet.

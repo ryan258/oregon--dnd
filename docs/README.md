@@ -1,5 +1,7 @@
 # Oregon Trail RPG packet — v0.10
 
+**New 1848 campaign** · [Road book and rule changes](SEASON.md) · [Table card](sheets/season_card.md). Use those figures in place of classic distances, rates and costs.
+
 > **What are we willing to spend, and what do we refuse to lose, to get these people to Oregon?**
 
 Everything needed to run the journey: one night of it, or all seven chapters.
@@ -20,6 +22,8 @@ Everything needed to run the journey: one night of it, or all seven chapters.
 ## Continue the journey
 
 - [The Names We Carry](BROADSIDE.md) — start the 1848 campaign at Independence and decide what goes to press in Oregon City
+- [1848 road book](SEASON.md) — revised mileage, markets, meals, travel, cutoff, and care rules for *The Names We Carry*
+- [1848 table card](sheets/season_card.md) — one-page quick reference for the 1848 crossing
 - [Core rules](../seed.md) — how the road charges you, and what it cannot take
 - [Seven-chapter campaign](CAMPAIGN.md) — plains, rivers, stone, sand, and the last decision
 - [Route map](TRAIL_MAP.md) — the line from Independence, and five clocks nobody hides
