@@ -268,3 +268,79 @@ test('unsupported current saves stay intact, and no-lock browsers never overwrit
   const ui = harness(null, {locks: false}); await ui.click('new-river');
   assert.equal(ui.raw(), null); assert.match(ui.get('save-status').textContent, /open page only/);
 });
+
+test('1848 store limits and rules survive backup without changing classic limits', () => {
+  const s = M.create('historical');
+  assert.deepEqual(M.parseBackup(M.exportBackup(s)), s);
+  assert.deepEqual([s.cured,s.money,s.capacity,s.medicine,M.forecast(s).reserve],[1500,100,20,7,150]);
+  assert.throws(() => M.validate({...s,cured:1601}), /1600/);
+  assert.throws(() => M.validate({...s,marker:1941}), /1940/);
+  assert.throws(() => M.validate({...s,historical:undefined}), /800/);
+  assert.equal(M.forecast({...s,marker:925,cutoff:true}).days,20);
+  assert.equal(M.forecast({...s,marker:925}).days,7);
+});
+
+test('1848 worked journeys spend calendar days and stop at every scene on both roads', () => {
+  for (const cutoff of [false,true]) {
+    let s = M.create('historical');
+    const close = (miles=0,to=s.marker+miles) => {
+      const water = s.cutoff && s.marker < 975 ? 4 : 0;
+      s = M.recordDay(s,day({food:10,miles,to,water})).state;
+    };
+    while (s.marker < 1780) {
+      if (s.marker === 925 && cutoff) Object.assign(s,{cutoff:true,waterTracked:true});
+      const f = M.forecast(s), miles = s.marker === 460 ? 15 : f.miles;
+      assert.ok(miles > 0);
+      close(miles, s.cutoff && s.marker+miles === 975 ? 1020 : s.marker+miles);
+      if (s.marker === 1020) {
+        assert.equal(s.water,4);
+        Object.assign(s,{waterTracked:false,water:20});
+        s = M.parseBackup(M.exportBackup(s));
+      }
+      if (s.marker !== f.end) continue;
+      if ([320,620,790,1080,1215,1495].includes(s.marker)) close();
+      if ([620,1215,1495].includes(s.marker)) {
+        s.cured += 100;
+        s.money -= ({620:18,1215:30,1495:25})[s.marker];
+        close();
+      }
+      if (s.marker === 460) { s.money -= 10; close(); }
+    }
+    assert.equal(s.log.reduce((sum,r)=>sum+r.miles,0),cutoff ? 1735 : 1780);
+    s.money -= 5.6;
+    for (let i=1;i<=17;i++) close(0,i===17 ? 1940 : 1780);
+    assert.deepEqual([s.date,s.log.length,s.cured,s.money],cutoff ?
+      ['1848-09-29',162,180,11.4] : ['1848-10-02',165,150,11.4]);
+  }
+});
+
+test('1848 clear leg stops for weather, scenes, fresh stores, shortages and partial days', () => {
+  const s = {...M.create('historical'),weatherDays:3,weather:'Clear and mild'};
+  for (const changes of [{weather:'Hail'},{weatherDays:2},{waterTracked:true},{marker:90},
+    {marker:460},{marker:925},{marker:1780},{fresh1:1,fresh1Expiry:'1848-04-22'},
+    {cured:79},{costsDone:true},{eventDone:true},{ableCount:4}])
+    assert.throws(()=>M.quietLeg({...s,...changes}), /single days/);
+  assert.equal(M.quietLeg({...s,marker:75}).marker,120);
+  assert.throws(()=>M.recordDay({...s,marker:115},day({to:130,miles:15})),/120/);
+});
+
+test('1848 presets, quiet travel, reload, undo and cutoff keep the chosen scale', async () => {
+  const ui = harness();
+  await ui.click('new-historical');
+  await ui.edit('weather','Clear and mild'); await ui.edit('weatherDays',3);
+  await ui.click('quiet-leg'); await ui.click('confirm-yes');
+  const s = ui.read().state;
+  assert.deepEqual([s.date,s.marker,s.cured,s.log.length],['1848-04-23',45,1470,3]);
+  const again = harness(ui.raw());
+  await again.click('undo');
+  assert.equal(again.read().state.marker,0);
+  await again.edit('marker',925);
+  await again.click('take-cutoff'); await again.click('confirm-yes');
+  assert.equal(again.read().state.cutoff,true);
+  await again.edit('marker',964);
+  await again.click('preset-standard');
+  assert.deepEqual(['miles','to','food','water'].map(k=>Number(again.get('day-'+k).value)),[11,1020,10,4]);
+  await again.click('preview-day'); await again.click('confirm-yes');
+  assert.equal(again.read().state.marker,1020);
+  assert.equal(Number(again.get('day-food').value),10);
+});

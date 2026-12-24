@@ -50,26 +50,28 @@
     [1940, 'Oregon City']
   ];
   function forecast(s) {
-    const [end, place] = stops.find(([mile]) => mile > s.marker) || stops.at(-1);
+    const route = s.cutoff ? stops.flatMap(entry => entry[0] === 1015 ? [[975,'Green River']] : [entry]) : stops;
+    const [end, place] = route.find(([mile]) => mile > s.marker) || route.at(-1);
     const pace = s.marker < 620 ? 15 : s.marker < 1215 ? 13 : s.marker < 1495 ? 14 : 12;
     const teams = ['A','B','C'].filter(k => s['ox'+k] && !s['ox'+k+'Lame']).length;
     const speed = !teams || !s.wagon || s.ableCount < 2 ? 0 :
       Math.ceil(pace * (teams === 1 ? .75 : 1) * (s.exhaustedCount >= 2 ? .5 : 1));
     const food = 2 * s.peopleCount;
     const miles = s.marker >= 1780 || s.marker === 460 ? 0 : Math.min(speed, end - s.marker);
-    const toMarket = [320,620,1015,1215,1495,1780].find(x => x > s.marker);
+    const toMarket = [320,620,1015,1215,1495,1780].find(x => x > s.marker && !(s.cutoff && x === 1015));
     const reserve = Math.floor(s.cured / food);
-    const days = toMarket && speed ? stops.reduce((sum,[mile],i) => {
+    const days = toMarket && speed ? route.reduce((sum,[mile],i) => {
       if (mile <= s.marker || mile > toMarket) return sum;
-      return sum + Math.ceil((mile - Math.max(s.marker, stops[i-1]?.[0] || 0)) / speed);
+      const prev = s.cutoff && mile === 1080 ? 1020 : route[i-1]?.[0] || 0;
+      return sum + (mile === 475 ? 1 : Math.ceil((mile - Math.max(s.marker, prev)) / speed));
     },0) : null;
     return {end, place, speed, food, miles, reserve, days, toMarket};
   }
   function quietLeg(input) {
     let s = validate(input);
-    if (!s.historical || s.weatherDays < 3 || s.fresh1 || s.fresh2 || s.waterTracked ||
+    if (!s.historical || !/^(clear|crisp and clear)/i.test(s.weather.trim()) || s.weatherDays < 3 || s.fresh1 || s.fresh2 || s.waterTracked ||
         s.costsDone || s.eventDone || s.recoveryDone || s.ableCount < 5 || s.exhaustedCount >= 2)
-      fail('Use single days for partial weather spans, fresh food, tracked water, marked work or impaired travel.');
+      fail('Use single days outside clear weather or for partial weather spans, fresh food, tracked water, marked work or impaired travel.');
     const {speed, end, food} = forecast(s);
     if (!speed || s.marker >= 1780 || s.marker === 460 || s.marker === 925 ||
         s.marker + 3 * speed > end || s.cured - 3 * food < 50)
@@ -85,6 +87,10 @@
     const state = {version: VERSION};
     if (input.historical !== undefined && input.historical !== true) fail('Unknown historical campaign setting.');
     if (input.historical) state.historical = true;
+    if (input.cutoff !== undefined) {
+      if (!input.historical || input.cutoff !== true) fail('Invalid route choice.');
+      state.cutoff = true;
+    }
     const limit = state.historical ? 1600 : 800;
     const finish = state.historical ? 1940 : 2000;
     for (const [key, [min, max, step]] of Object.entries(numbers))
@@ -151,6 +157,11 @@
     const water = number(draft.water, 0, 80, .5, 'Actual water spent');
     const miles = number(draft.miles, 0, 500, 1, 'Actual miles traveled');
     const to = number(draft.to, 0, state.historical ? 1940 : 2000, 1, 'Ending route marker');
+    if (state.historical && to > state.marker && state.marker < 1780) {
+      const {end} = forecast(state);
+      const skip = state.cutoff && end === 975 && to === 1020 && miles === 975 - state.marker;
+      if (!skip && (to > end || (state.cutoff && to === 975))) fail('Stop at ' + end + (state.cutoff && end === 975 ? ' and set the ending marker to 1020 for the cutoff.' : ' before proceeding.'));
+    }
     const note = text(draft.note, 3000, 'Daily note');
     if (food > state.cured + state.fresh1 + state.fresh2 || water > state.water) fail('Not enough supplies for those actual costs. Enter what was available and resolve short-ration or water consequences at the table.');
     if (!state.waterTracked && water > 0) fail('Enable water tracking for this stretch before spending water.');

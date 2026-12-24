@@ -36,6 +36,8 @@ Output: `dist/site/`. Before hosting under a path, build with the intended base 
 
 ## Trailmaster workflow
 
+**Start 1848 campaign** loads [the historical rules](../docs/SEASON.md). Classic and river saves remain separate rule choices in the same single ledger slot. Export before starting another. Use **Take the cutoff** at 925 for dry-mile tracking. Set water consumption for heat and switch tracking off after the refill. **Preview 3 clear days** records three ordinary days in one undoable change after the GM confirms the leg is clear. Market stock, health and chapter shifts remain manual. Older builds do not support historical backups.
+
 1. Choose **Start river session** or **Start full campaign**. Both match their separate v0.10 supply snapshots. Import an existing backup to resume instead.
 2. Put the next decision, checkpoint, deadline, and water source where the table can see them. Use the section links to jump around.
 3. Adjust shared resources with large plus/minus controls or direct entry. Fields save when you leave them; checkbox and button actions save immediately. The save status reports whether changes reached browser storage. Individual conditions, wounds, and role abilities remain on the character sheets.
@@ -57,7 +59,7 @@ Imports validate a versioned Trailmaster JSON envelope, every recognized field, 
 - `hugo.toml` mounts website content/templates/assets, the original player directory, and the original handbook.
 - `website/layouts/characters.html` reads `docs/PREGENS.md` at build time; the Markdown link hook routes its references into the handbook.
 - `website/layouts/dashboard.html` and `website/static/js/gm-dashboard.js` own the streamlined GM Dashboard (`/dashboard/`), 4-Act Story Teleprompter, five-traveler tracker, printable large-type handouts, and Markdown playtest notes export.
-- `website/static/js/trail-model.js` owns the ledger schema, presets (including the model-level `historical` preset and pure `forecast`/`quietLeg` helpers, not yet exposed in the UI), validation, pure day preview, and backup format.
+- `website/static/js/trail-model.js` owns the ledger schema, presets (including the 1848 start and its forecast and quiet travel helpers), validation, pure day preview, and backup format.
 - `website/static/js/trailmaster.js` owns the accessible controls, save queue, conflict handling, dialogs, and rendering using text nodes.
 - `website/assets/site.css` provides the responsive paper/forest-green design, focus treatment, large controls, reduced-motion behavior, and print styles.
 - `website/static/art/` contains the two original PNG illustrations. Prompts and provenance are in `website/ARTWORK.md`.

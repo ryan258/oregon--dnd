@@ -107,11 +107,33 @@
     const total = state.cured + state.fresh1 + state.fresh2;
     const teams = ['A', 'B', 'C'].filter(key => state[`ox${key}`] > 0 && !state[`ox${key}Lame`]).length;
     $('summary-date').textContent = new Date(`${state.date}T12:00:00Z`).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
-    $('summary-marker').textContent = `${state.marker.toLocaleString()} / 2,000`;
+    const finish = state.historical ? 1940 : 2000;
+    $('progress').setAttribute('aria-valuemax', finish);
+    $('route-end').textContent = state.historical ? 'Arrival · 1,940' : 'Arrival · 2,000';
+    $('route-dalles').textContent = state.historical ? 'The Dalles · 1,780' : 'The Dalles · 1,900';
+    $('summary-marker').textContent = state.marker.toLocaleString() + ' / ' + finish.toLocaleString();
+    $('field-marker').max = $('day-to').max = finish;
+    $('field-cured').max = $('day-food').max = state.historical ? 1600 : 800;
+    $('food-cap').textContent = state.historical ? '1,600' : '800';
+    $('season').hidden = !state.historical;
+    $('quiet-leg').hidden = !state.historical;
+    $('take-cutoff').hidden = !state.historical || state.marker !== 925 || !!state.cutoff;
+    if (state.historical) {
+      const f = M.forecast(state);
+      const next = state.marker >= 1940 ? 'Arrival. Read the ledger aloud.' :
+        state.marker >= 1780 ? 'Finale · hold at 1,780 until the last day. Set arrival to 1,940.' :
+        state.marker === 460 ? 'Use River crossing on the successful day, ending at 475.' :
+        state.cutoff && state.marker < 1020 ? 'Cutoff · ' + (975 - state.marker) + ' dry miles remaining. At Green River the reference marker advances to 1,020. Check water and team strain.' :
+        state.marker === 925 ? 'Standard travel goes to Bridger. Take the cutoff to skip it. Compare 90 miles to Bridger with 245 to Hall via the cutoff.' :
+        f.place + ' in ' + (f.end - state.marker) + ' miles · ' + f.speed + ' miles per clear Standard day.';
+      const margin = f.days && state.marker < 1780 ? ' Allow at least ' + f.days + ' clear travel days to market ' + f.toMarket + (state.cutoff ? ' on your route, plus stops.' : ' via the main road, plus stops.') : '';
+      $('season-plan').textContent = next + ' ' + f.food + ' lbs per normal day · ' + f.reserve + ' full days in dry stores.' + margin;
+    }
+
     $('summary-food').textContent = `${total} lbs`;
     $('summary-morale').textContent = `${state.morale} / 10`;
     $('progress').setAttribute('aria-valuenow', state.marker);
-    $('progress-fill').style.width = `${state.marker / 20}%`;
+    $('progress-fill').style.width = `${state.marker * 100 / finish}%`;
     const warnings = [];
     if (!state.weatherDays) warnings.push('Weather span ended. Roll and record the next span before acting.');
     if (total < 50 && !state.foodThreshold) warnings.push('Food is below 50 lbs. Resolve the once-per-chapter Morale loss if newly crossed, then mark it.');
@@ -121,7 +143,7 @@
     else if (state.morale <= 4) warnings.push('Morale 3–4: start the next camp conversation with a disagreement.');
     for (const n of [1, 2]) if (state[`fresh${n}`] && state[`fresh${n}Expiry`] <= state.date) warnings.push(`Fresh batch ${n}: ${state[`fresh${n}Expiry`] < state.date ? 'already expired; remove it before using supplies' : 'last edible day is today'}.`);
     if (state.waterTracked && state.water < 4) warnings.push('Less than 4 gallons remain. Check today’s actual weather, consumption, and next safe source.');
-    if (state.peopleCount !== 5) warnings.push('The day estimate buttons assume five travelers. Adjust food for everyone actually being fed.');
+    if (!state.historical && state.peopleCount !== 5) warnings.push('The day estimate buttons assume five travelers. Adjust food for everyone actually being fed.');
     $('warnings').replaceChildren(...warnings.map(message => { const li = document.createElement('li'); li.textContent = message; return li; }));
     $('team-summary').textContent = `${teams} usable tracked ox team${teams === 1 ? '' : 's'}. ${!teams || !state.wagon || state.ableCount < 2 ? 'Wagon travel is stopped.' : teams === 1 ? 'Ox speed modifier: ×0.75.' : 'Ox speed modifier: full speed.'} ${state.exhaustedCount >= 2 ? 'Two or more travelers at Exhaustion 2+: apply ×0.5 once.' : ''} Apply weather and scene effects, then round miles once, upward. Record additional teams in cargo notes and account for them manually.`;
     $('journal-count').textContent = `${state.log.length} daily entries. Showing the most recent 30; every entry stays in the backup.`;
@@ -242,7 +264,7 @@
     const delta = Number(button.dataset.step) * (key === 'money' ? 1 : ['cured', 'fresh1', 'fresh2', 'water'].includes(key) ? 1 : M.numbers[key][2]);
     await mutate(`Change ${key}`, next => M.setField(next, key, Math.round((next[key] + delta) * 100) / 100), {finish: () => finishField(key, draft)});
   });
-  for (const preset of ['river', 'campaign']) $(`new-${preset}`).addEventListener('click', async () => {
+  for (const preset of ['river', 'campaign', 'historical']) $(`new-${preset}`).addEventListener('click', async () => {
     await queue;
     if (blocked) { status('Load the latest saved ledger before starting another journey.', true); return; }
     const candidate = M.create(preset);
@@ -304,7 +326,15 @@
   function syncDayMarker() {
     if (!state || dayToManual) return;
     const miles = Number($('day-miles').value);
-    $('day-to').value = state.marker + (Number.isFinite(miles) && miles > 0 ? Math.min(2000 - state.marker, miles) : 0);
+    if (state.cutoff && state.marker < 975 && state.marker + miles === 975) {
+      $('day-to').value = 1020;
+      return;
+    }
+    if (state.historical && state.marker === 1780) {
+      $('day-to').value = 1780;
+      return;
+    }
+    $('day-to').value = state.marker + (Number.isFinite(miles) && miles > 0 ? Math.min((state.historical ? 1940 : 2000) - state.marker, miles) : 0);
   }
   function dayValues() { return dayFields.map(id => String($(id).value)); }
   function saveDayDraft() {
@@ -335,7 +365,7 @@
   }
   function resetDayDraft() {
     $('day-action').value = 'Travel'; $('day-miles').value = 0;
-    $('day-food').value = 4; $('day-water').value = 0; $('day-note').value = '';
+    $('day-food').value = state?.historical ? 2 * state.peopleCount : 5; $('day-water').value = 0; $('day-note').value = '';
     dayDirty = dayCustomized = dayToManual = false;
     dayStartDate = '';
     syncDayMarker();
@@ -367,10 +397,19 @@
     await queue;
     if (!readyForDay()) return;
     const presets = {standard: ['Standard travel', 18, 5], rest: ['Rest', 0, 2.5], labor: ['River ramp labor (two workers, three resting)', 0, 3.5], crossing: ['River crossing', 18, 5], other: ['Other action', 0, 5]};
-    const [action, miles, food] = presets[button.dataset.day];
+    let [action, miles, food] = presets[button.dataset.day];
+    if (state.historical) {
+      const f = M.forecast(state);
+      food = f.food;
+      if (button.dataset.day === 'standard') miles = f.miles;
+      if (button.dataset.day === 'crossing') {
+        if (state.marker !== 460) return status('Use River crossing at mile 460 only.', true);
+        miles = 15;
+      }
+    }
     const fill = () => {
       if (!readyForDay()) return;
-      $('day-action').value = action; $('day-miles').value = miles; $('day-food').value = food; $('day-water').value = state.waterTracked ? 2 : 0;
+      $('day-action').value = action; $('day-miles').value = miles; $('day-food').value = food; $('day-water').value = state.waterTracked ? (state.historical ? Math.max(1, state.peopleCount - 1) : 2) : 0;
       dayDirty = true;
       dayCustomized = dayToManual = false;
       dayStartDate = state.date;
@@ -380,6 +419,33 @@
     };
     if (dayCustomized) confirm('Replace your day estimate?', 'This replaces the action, distance, and costs you entered. Your day note stays in place.', 'Fill estimate', fill);
     else fill();
+  });
+  $('take-cutoff').addEventListener('click', async () => {
+    await queue;
+    if (!readyForDay() || !state.historical || state.marker !== 925) return;
+    if (dayDirty) return status('Finish the open day before changing the route.', true);
+    const base = JSON.stringify(state);
+    confirm('Bypass Bridger?', '50 dry miles, then 60 to the rejoin. No market until Hall. Check water, promises and team strain first. This enables water tracking without refilling.', 'Take cutoff', async () => {
+      await mutate('Choose cutoff', next => {
+        if (dayDirty || fieldDrafts.size) throw new Error('Inputs changed. Review the fork again.');
+        return {...next, cutoff:true, waterTracked:true};
+      }, {hydrate:true, base});
+    });
+  });
+  $('quiet-leg').addEventListener('click', async () => {
+    await queue;
+    if (!readyForDay()) return;
+    if (dayDirty) return status('Finish the open day before recording a leg.', true);
+    try {
+      const result = M.quietLeg(state);
+      const base = JSON.stringify(state);
+      confirm('Three clear Standard days?', state.date + ' → ' + result.date + ' · marker ' + state.marker + ' → ' + result.marker + ' · eat ' + (state.cured - result.cured) + ' lbs. Confirm the event is resolved, weather allows full speed and nobody needs care, a stop or a daily check. No other costs or rewards are applied.', 'Record three days', async () => {
+        if (await mutate('Three clear days', () => {
+          if (dayDirty || fieldDrafts.size) throw new Error('Inputs changed. Preview the leg again.');
+          return result;
+        }, {hydrate:true, base})) resetDayDraft();
+      });
+    } catch (error) { status(error.message, true); }
   });
   $('preview-day').addEventListener('click', async () => {
     await queue;
@@ -411,5 +477,6 @@
   });
   $('ledger-app').hidden = false;
   load();
+  if (state?.historical) $('day-food').value = 2 * state.peopleCount;
   restoreDayDraft();
 })();
