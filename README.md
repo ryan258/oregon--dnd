@@ -10,6 +10,12 @@ This is a survival tabletop RPG about the 2,000 miles between wanting a life and
 
 [Open the single-file handbook](docs/handbook.html) for the complete packet with subsection navigation and print styling. Choose **Play tonight** to read or print the river packet, character sheets, table references, and short observation form without the development records. Rebuild with `python3 tools/build_handbook.py` (dependency: `tools/requirements.txt`).
 
+## [The Names We Carry · Start the 1848 campaign](docs/BROADSIDE.md)
+
+A woman hears her own name read aloud on a list of the dead. She wants a correction sent home. A printer wants a story to sell. Two thousand miles later, your wagon has one chance to put its account into print.
+
+Start with [table boundaries](docs/SESSION_ZERO.md), then read the opening on the barrel. Follow the seven linked chapters and keep one spoken line on the people ledger. The [historical notes](docs/HISTORY.md) identify the evidence behind each stop and the liberties taken for play. The river one-shot remains available separately.
+
 ## What changed in v0.10
 
 The river now weighs a two-day labor agreement against a departing carrier and a personal meeting. Seven chapters carry individual opportunities into later consequences, vary their major scenes, and leave room for humor and pleasure. NPCs keep their own plans. Each role has a new technique option, while the table sheets reduce repeated transcription. Starter resources and basic danger values remain the baseline for testing. See [revision status](docs/UPDATE-IDEAS.md) for the full change-to-evidence map.

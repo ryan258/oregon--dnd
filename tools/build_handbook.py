@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ORDER = ['docs/QUICKSTART.md', 'docs/sheets/river_decision_card.md',
          'docs/RIVER_CHAPTER.md', 'docs/PREGENS.md',
          'docs/TRAIL_MAP.md', 'docs/sheets/gm_reference.md', 'seed.md',
-         'docs/CAMPAIGN.md', 'docs/PEOPLE.md',
+         'docs/BROADSIDE.md', 'docs/CAMPAIGN.md', 'docs/PEOPLE.md',
          '01_events_and_hazards.md', '02_character_backgrounds.md',
          '03_settlements_and_trading.md', '04_native_encounters.md',
          '05_camp_life.md', '06_weather_and_environment.md', '07_route_variants.md',
@@ -186,7 +186,7 @@ footer{padding:25px 5vw;font-size:14px;border-top:1px solid var(--line)}
 }
 '''
 out = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oregon Trail RPG — Playtest Handbook v0.10</title><style>'+css+'</style></head><body>'
-out += '<a class="skip" href="#reading">Skip to handbook</a><header><p class="kicker">Oregon Trail RPG · v0.10 · Playtest edition</p><h1>Five people. One wagon.<br>Promises worth carrying.</h1><p>A complete local play packet. Start at the river, then follow the journey west. The design aims for memorable decisions; human playtesting is still pending.</p><div class="actions"><button type="button" id="tonight" aria-pressed="false">Play tonight</button><a href="#docs-sheets-river_decision_card-md">River decision card</a><a href="#docs-RIVER_CHAPTER-md">Play the river chapter</a><a href="#docs-PREGENS-md">Meet the five travelers</a><button type="button" id="complete" aria-pressed="true">Complete handbook</button><button type="button" onclick="window.print()">Print selected packet / save PDF</button></div><p id="selection-status" role="status">Complete handbook selected. Print includes all sections, including development records.</p></header>'
+out += '<a class="skip" href="#reading">Skip to handbook</a><header><p class="kicker">Oregon Trail RPG · v0.10 · Playtest edition</p><h1>Five people. One wagon.<br>Promises worth carrying.</h1><p>Start The Names We Carry at Independence in 1848, or play one evening at the river. The design aims for memorable decisions; human playtesting is still pending.</p><div class="actions"><a href="#docs-BROADSIDE-md">Start The Names We Carry</a><button type="button" id="tonight" aria-pressed="false">Play tonight</button><a href="#docs-sheets-river_decision_card-md">River decision card</a><a href="#docs-RIVER_CHAPTER-md">Play the river chapter</a><a href="#docs-PREGENS-md">Meet the five travelers</a><button type="button" id="complete" aria-pressed="true">Complete handbook</button><button type="button" onclick="window.print()">Print selected packet / save PDF</button></div><p id="selection-status" role="status">Complete handbook selected. Print includes all sections, including development records.</p></header>'
 out += '<div class="layout"><nav aria-label="Handbook sections">'+''.join(nav)+'</nav><main id="reading" tabindex="-1">'+''.join(sections)+'</main></div><footer>Generated from the Markdown packet. No network requests, accounts, or data collection. Rebuild with python3 tools/build_handbook.py.</footer></body></html>'
 # An out-of-packet reference is visible on screen while the short print selection stays active.
 script = """<script>

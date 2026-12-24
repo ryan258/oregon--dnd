@@ -24,7 +24,7 @@ Output: `dist/site/`. Before hosting under a path, build with the intended base 
 
 ## Pages
 
-- `/` — the game introduction and original illustrated cover.
+- `/` — the game introduction, link to *The Names We Carry* in the handbook, and original illustrated cover.
 - `/game/` — the premise, table procedures, five roles, campaign, and participation promise.
 - `/characters/` — the five pregens rendered directly from `docs/PREGENS.md`, plus an introduction to recurring people.
 - `/instructions/` — entry points into the handbook and a printable cover.
@@ -57,7 +57,7 @@ Imports validate a versioned Trailmaster JSON envelope, every recognized field, 
 - `hugo.toml` mounts website content/templates/assets, the original player directory, and the original handbook.
 - `website/layouts/characters.html` reads `docs/PREGENS.md` at build time; the Markdown link hook routes its references into the handbook.
 - `website/layouts/dashboard.html` and `website/static/js/gm-dashboard.js` own the streamlined GM Dashboard (`/dashboard/`), 4-Act Story Teleprompter, five-traveler tracker, printable large-type handouts, and Markdown playtest notes export.
-- `website/static/js/trail-model.js` owns the ledger schema, presets, validation, pure day preview, and backup format.
+- `website/static/js/trail-model.js` owns the ledger schema, presets (including the model-level `historical` preset and pure `forecast`/`quietLeg` helpers, not yet exposed in the UI), validation, pure day preview, and backup format.
 - `website/static/js/trailmaster.js` owns the accessible controls, save queue, conflict handling, dialogs, and rendering using text nodes.
 - `website/assets/site.css` provides the responsive paper/forest-green design, focus treatment, large controls, reduced-motion behavior, and print styles.
 - `website/static/art/` contains the two original PNG illustrations. Prompts and provenance are in `website/ARTWORK.md`.

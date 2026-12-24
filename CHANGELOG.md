@@ -1,5 +1,9 @@
 # Change record
 
+## The Names We Carry — December 23, 2026
+
+Seven linked scenes and a printing finale for the v0.10 campaign, with a dated source guide, 1848 post corrections and a spoken ledger checkpoint. Existing saves, game distances and the standalone river prices remain unchanged. No table playtest or specialist review of this material yet.
+
 ## Five-traveler table and streamlined GM Dashboard — November 15, 2026
 
 - Expanded the party from four to five travelers (1 GM and 1–5 players, 6 people at the full table). Added the fifth profession **Steward (CHA)** (`Fair Bargain` expertise, `Hold the Wagon Together` crisis intervention, four backgrounds, and four techniques) and fifth pregenerated traveler **Clara Vance** (with reserve **Martha Holt**).

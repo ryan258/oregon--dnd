@@ -19,6 +19,7 @@ Everything needed to run the journey: one night of it, or all seven chapters.
 
 ## Continue the journey
 
+- [The Names We Carry](BROADSIDE.md) — start the 1848 campaign at Independence and decide what goes to press in Oregon City
 - [Core rules](../seed.md) — how the road charges you, and what it cannot take
 - [Seven-chapter campaign](CAMPAIGN.md) — plains, rivers, stone, sand, and the last decision
 - [Route map](TRAIL_MAP.md) — the line from Independence, and five clocks nobody hides

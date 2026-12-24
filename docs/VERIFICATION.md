@@ -1,6 +1,14 @@
 # Local verification — v0.10
 
-Updated November 15, 2026. Human play, specialist review, campaign balance, and player rating remain unmeasured.
+Updated December 23, 2026. Human play, specialist review, campaign balance, and player rating remain unmeasured.
+
+## December 23, 2026 — The Names We Carry 1848 campaign and historical framing
+
+- Added [`docs/BROADSIDE.md`](BROADSIDE.md): seven linked scenes and an Oregon City printing finale integrated into the existing v0.10 campaign chapters, arrival, session zero, people ledger, README, seed, handbook (38 articles), and homepage (`website/layouts/home.html`).
+- Updated [`docs/HISTORY.md`](HISTORY.md), [`docs/TRAIL_MAP.md`](TRAIL_MAP.md), [`03_settlements_and_trading.md`](../03_settlements_and_trading.md), [`07_route_variants.md`](../07_route_variants.md), [`docs/CAMPAIGN.md`](CAMPAIGN.md), and [`docs/RIVER_CHAPTER.md`](RIVER_CHAPTER.md) with 1848 historical framing (Fort Kearny May 1848 site camp, private Fort John at Laramie, Sublette real-vs-ledger distances, and Cayuse War context) without altering existing baseline game numbers or standalone river prices.
+- Added optional `historical` preset (`cured` limit 1600, `marker` finish 1940), `forecast(s)`, and `quietLeg(input)` pure helpers to `website/static/js/trail-model.js`. Smoke-checked in Node (`create('historical')`, `forecast`, `quietLeg` advancing 3 days, backup roundtrip, and `validate` bounds); UI wiring in `trailmaster.js` and dedicated unit tests in `website/tests/trail-ledger.test.cjs` remain open follow-ups.
+- Added GitNexus code-intelligence instructions to `AGENTS.md` and `CLAUDE.md`.
+- Verification run in this environment: 62/62 Node tests passed across `tests/*.cjs` and `website/tests/*.cjs`; `hugo` and `python3 website/tests/check_site.py` passed (9 HTML pages, 582 local references, matching mounts, five travelers); 140/140 local links checked across 14 changed Markdown files; `git diff --check` passed; `docs/handbook.html` confirmed at 38 articles including `docs-BROADSIDE-md`, `KEARNY SITE`, and `FORT JOHN (LARAMIE)`. `markdown_it` is not installed in this environment, so `tools/build_handbook.py` and `tools/check_packet.py` were not re-run. No human table playtest or specialist historical/Indigenous review has occurred.
 
 ## November 15, 2026 — five-traveler party and streamlined GM Dashboard
 
