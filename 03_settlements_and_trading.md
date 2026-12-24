@@ -1,10 +1,12 @@
 # 3. Forts, bargaining, and work
 
-*Walls, a posted price list, and someone who wants something from you. A fort is not safety — it is a day when your problems have prices.*
+*A line of wagons, a posted price list, and someone who wants something from you. A fort is not safety — it is a day when your problems have prices.*
 
-The forts are where the journey briefly becomes a world with rules again. Mail moves. Strangers have names and jobs. You can buy your way out of a problem, if you brought enough, and you can find out exactly how much of your margin is left. Everyone at a fort wants something; the useful question is whether what they want is something you were carrying anyway.
+News travels with people who agree to carry it. Ask who is headed your way. You can buy your way out of a problem, if you brought enough, and you can find out exactly how much of your margin is left. Everyone at a fort wants something; the useful question is whether what they want is something you were carrying anyway.
 
 Version 0.10. These are fictional game markets. All amounts are design values, not historical quotations.
+
+**In 1848** play Kearny as a trader camp near the site of the new Platte post, established in May. Use the same traders if earlier. At Laramie deal with Fort John’s private traders. The [historical notes](docs/HISTORY.md) explain the timing and the other stops.
 
 At arrival, reveal stock, prices, a named trader's demand, and the next known resupply/water point. No roll to learn posted prices or buy offered goods. First arrival at a chapter endpoint grants its one Morale; intermediate Fort Bridger does not give an extra endpoint award. At forts no random trail events occur, shelter is available, and conditions still progress. Trade takes a day at 1 lb food/person; Rest is a separate day at 0.5 lb/person.
 

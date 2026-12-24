@@ -8,6 +8,8 @@ Everything you own is in one wagon. It weighs too much. It has always weighed to
 
 You are ordinary people taking one wagon west in 1848. The destination is shared; your reasons are not. Time, supplies, weather, obligations, and the people you meet shape what arrival means. Nothing here is free: a day spent helping a stranger is a day of food, a day of weather, a day closer to the snow. That is the game. Not whether you survive — what you are still carrying when you do.
 
+Begin the full campaign with [The Names We Carry](docs/BROADSIDE.md). Take one disputed account from Independence to an Oregon City press.
+
 Death is permanent. Preparation matters. Every player keeps playing.
 
 This is historical fiction, not a historical or medical simulation. Mile markers, prices, water quantities, disease effects, and named scenarios are game abstractions. The story takes place on inhabited Indigenous lands; arrival does not establish a moral or legal entitlement to land. See [historical framing and sources](docs/HISTORY.md).

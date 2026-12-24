@@ -4,6 +4,8 @@
 
 Version 0.10. Seven chapter situations for five travelers. Keep the actual date, resources, and relationships. The [map](TRAIL_MAP.md) supplies progress, the [people](PEOPLE.md) supply independent plans, and the [events](../01_events_and_hazards.md) fill the road between scenes. The party may invent another viable approach; quote its costs before commitment.
 
+**1848 campaign · [The Names We Carry](BROADSIDE.md).** Start on the barrel at Independence. The linked scenes below carry one disputed account across the whole journey. Use these chapters for costs, rolls and personal stakes. Skip the linked scenes to continue an existing game unchanged.
+
 ## Running a chapter
 
 Before travel, place its major scene at the printed marker and show the next refuge, water source, and any deadline. Prepared scenes replace random events on their days. Between them, use three-day legs and the wagon sheet's Next decision panel. Two or three substantial scenes per session is a target, not measured duration.
@@ -13,6 +15,8 @@ Each chapter below changes what players do: distribute, negotiate, rescue, inves
 After two consecutive costly random events, replace the next random event with a quiet opportunity or message. Let celebrations remain safe. NPCs announce their own plans; record and resolve those even if the party declines to help. No hidden countdown or retroactive punishment for generosity.
 
 ## 1. The Plains — 0–300
+
+[The Names We Carry · A town made of wheels](BROADSIDE.md#1-a-town-made-of-wheels)
 
 **The question:** when does carrying something become putting it to use?
 
@@ -30,6 +34,8 @@ After two consecutive costly random events, replace the next random event with a
 
 ## 2. The River Crossings — 300–500
 
+[The Names We Carry · The price on the board](BROADSIDE.md#2-the-price-on-the-board)
+
 **The question:** whose opportunity do we spend a day to preserve?
 
 At 340 run [The River Between](RIVER_CHAPTER.md) with actual campaign state. Nessa leaves the far bank at dawn on scene day 3; paid ferry crosses on day 2, two days' ramp work on day 3. Mara's workshop discussion gives the delay a personal meaning if the player accepts that connection. The letter alternative preserves a future conversation without reserving the partnership. No second generic crossing event during these scenes.
@@ -41,6 +47,8 @@ At 340 run [The River Between](RIVER_CHAPTER.md) with actual campaign state. Nes
 **At Laramie:** deliver report and letters, redeem only earned benefits, trade/rest. Endpoint Morale once; one technique per traveler. Record who accepted, deferred, or declined the business offer. Mara's future is defined in People; missing her does not end Mae's dream.
 
 ## 3. The Rockies Approach — 500–700
+
+[The Names We Carry · The letters in the rock](BROADSIDE.md#3-the-letters-in-the-rock)
 
 **The question:** what can we build together that we cannot keep entirely for ourselves?
 
@@ -63,19 +71,23 @@ A successful rescue by either dependable method or the extended check earns Toma
 
 ## 4. South Pass — 700–900
 
+[The Names We Carry · The vote at the divide](BROADSIDE.md#4-the-vote-at-the-divide)
+
 **The question:** what would actually change our minds?
 
-**At 790 — Two reports.** Run the Sublette choice in [Routes](../07_route_variants.md). Put two accurate but incomplete reports on the table: an eastbound traveler says the shortcut saves 70 miles; a Bridger-bound carrier says the established road provides the fort's stock and a way to deliver any accepted letter there. Both are true. The first traveler has not checked current water, the second has not assessed the party's condition. No roll is needed to identify what each report does and does not establish.
+**At 790 — Two reports.** Run the Sublette choice in [Routes](../07_route_variants.md). Put two accurate but incomplete reports on the table: an eastbound traveler says the cutoff saves days at the price of a long dry crossing; a Bridger-bound carrier says the established road provides the fort's stock and a way to deliver any accepted letter there. Both are true. The first traveler has not checked current water, the second has not assessed the party's condition. No roll is needed to identify what each report does and does not establish.
 
-Quote actual speed, water, weather, and obligations. Guide Read the ground reveals the immediate hidden facts; free visible information stays free. A learned Find a Third Way can apply only within its limits: show its added day and known-source itinerary, not a magic new spring. Delegating a letter needs a named carrier's agreement; quote any payment first. If no promise involves Bridger, do not invent one.
+Explain the [historical distances](HISTORY.md#running-1848-at-the-table) separately from the ledger’s 70-mile saving. Quote actual speed, water, weather, and obligations. Guide Read the ground reveals the immediate hidden facts; free visible information stays free. A learned Find a Third Way can apply only within its limits: show its added day and known-source itinerary, not a magic new spring. Delegating a letter needs a named carrier's agreement; quote any payment first. If no promise involves Bridger, do not invent one.
 
-**Independent plans:** if Tomas's tools are aboard by agreement, the delivery remains Hall; choosing the shortcut does not automatically break it. At Bridger, Nessa's written dispatch says she intends to build a faster carrier service and will discuss its shared costs at Hall. Accept the printed delivery demand or decline. The shortcut party receives the same news at Hall without the missed fort discount.
+**Independent plans:** if Tomas's tools are aboard by agreement, the delivery remains Hall; choosing the shortcut does not automatically break it. At the fork, offer to carry Tomas’s chest to Hall if available, using [his terms](PEOPLE.md). At Bridger, Nessa's written dispatch says she intends to build a faster carrier service and will discuss its shared costs at Hall. Accept the printed delivery demand or decline. The shortcut party receives the same news at Hall without the missed fort discount.
 
 **Joy:** ask each traveler to name the most useless thing they now know about the person beside them. Answering or passing has no mechanical effect.
 
 **At 900:** established departure spring, refill, show chapter 5 water choices, endpoint Morale once. Bridger adds no extra endpoint reward.
 
 ## 5. Desert Crossing — 900–1,100
+
+[The Names We Carry · Two accounts of the same country](BROADSIDE.md#5-two-accounts-of-the-same-country)
 
 **The question:** whose work are we relying on, and on what terms?
 
@@ -93,6 +105,8 @@ Quote actual speed, water, weather, and obligations. Guide Read the ground revea
 
 ## 6. The Snake River — 1,100–1,600
 
+[The Names We Carry · A room full of rain](BROADSIDE.md#6-a-room-full-of-rain)
+
 **The question:** how much of our remaining margin will we commit to other people's futures?
 
 **Open:** show the 500-mile leg's next known sources and food plan. Ask the Hunter what reserve they recommend and what conditions would make them change it. Use actual reserves, not a scripted shortage.
@@ -108,6 +122,8 @@ Quote actual speed, water, weather, and obligations. Guide Read the ground revea
 **At Boise:** trade, announce both finale routes and their full costs. Endpoint Morale once. Ask which earlier commitment still deserves time now.
 
 ## 7. The Last Mountains — 1,600–2,000
+
+[The Names We Carry · The sound below the water](BROADSIDE.md#7-the-sound-below-the-water)
 
 **The question:** what do we still want to arrive with?
 

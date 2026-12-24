@@ -8,7 +8,7 @@ Version 0.10. Use the fictionalized [map](docs/TRAIL_MAP.md). Costs are game val
 
 ## Sublette decision, marker 790
 
-Seventy miles against a fort you promised somebody you would reach. The road forks; the obligation does not.
+The road toward the Green River trades a long dry stretch for time. The [historical route](docs/HISTORY.md#running-1848-at-the-table) had roughly 50 dry miles and saved more than 40 miles. Use the following compressed game values for the ledger.
 
 Present before Fort Bridger (850): established route with trade and a promised delivery, or a shortcut skipping that fort. This is the chapter 4 major decision, replacing that day's random event.
 

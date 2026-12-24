@@ -8,9 +8,9 @@ Version 0.10. **Game progress map, not a geographically accurate route survey.**
 APRIL 20
   0  INDEPENDENCE — buy supplies, name dreams
   │  1: THE PLAINS — Mercy's crate and a book put to use at 120
-300  FORT KEARNY — first resupply
+300  KEARNY SITE — trader camp, first resupply
   │  2: THE RIVER CROSSINGS — queue and choice at 340
-500  FORT LARAMIE — report, bargain, learn technique 1
+500  FORT JOHN (LARAMIE) — report, bargain, learn technique 1
   │  3: THE ROCKIES APPROACH — Tomas's slipping load at 580
 700  INDEPENDENCE ROCK — what are you carrying?
   │  4: SOUTH PASS
@@ -28,6 +28,8 @@ APRIL 20
   │             └─ road: 14 days plus chosen delays
 2000 ARRIVAL — people, promises, the life you choose
 ```
+
+For the real dry stretch, the separate rejoin and the 1848 status of the posts, see [Running 1848](HISTORY.md#running-1848-at-the-table).
 
 The shortcut replaces 110 main-route miles (790–900) with 40 actual miles, saving 70. Chapter 5 detour adds 36 actual miles without route-marker progress for those extra miles. The finale's fixed durations replace 1,900–2,000; no additional mileage rolls there.
 

@@ -10,6 +10,8 @@
 | | | | |
 | | | | |
 
+**The Names We Carry · optional spoken checkpoint** — Page A / B / C · last witnessed fact and date ______ · who holds a copy ______ · next stop ______
+
 No compulsory sacrifice or score. A changed aim is the player's choice; renegotiated terms require the other person's agreement.
 
 | Person / where last seen | Their own goal and boundary | What we promised / deadline | What they actually know | Specific favor / once used |

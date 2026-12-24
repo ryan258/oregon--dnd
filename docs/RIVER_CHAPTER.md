@@ -6,6 +6,8 @@ Put the four crossing offers in front of the party in the first ten minutes. A p
 
 **A complete introductory chapter for Oregon Trail RPG v0.10.** One GM, 1–5 players controlling five travelers (6 people at the full table), target 2–3 hours. This duration is untested. Use the [pregens](PREGENS.md), [reference](sheets/gm_reference.md), [wagon sheet](sheets/party_wagon_sheet.md), and [people ledger](sheets/people_ledger.md). All people and local scene sites are fictional.
 
+**1848 setting.** Play this as a fictional South Platte crossing on the way to the North Platte. Beyond the water the wagons must climb out of the valley. The ferry and its rates are invented. At Laramie the party will be trading at the private Fort John. See [historical notes](HISTORY.md).
+
 ## Five-minute start
 
 Set out the [river decision card](sheets/river_decision_card.md). It gives the four offers, the optional scouting day, and the prices, risks, and departure the party needs to hear before choosing.

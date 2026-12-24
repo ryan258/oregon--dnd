@@ -46,6 +46,8 @@ The graves are the part of the journey nobody chose, and the part everyone keeps
 
 For each grave, name the mile, date, and one thing the survivors do differently because of that person. The former player chooses whether to add a memory. For a departed living PC, say what is known and leave unknowns open. There is no forced tragic epilogue roll.
 
+For **The Names We Carry**, play [the last impression](BROADSIDE.md#oregon-city--the-last-impression) now. Count the printing decision toward these same futures.
+
 ## 4. Close on an action
 
 Not a summary of a life. One thing somebody does the following morning.
